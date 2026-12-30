@@ -1,0 +1,58 @@
+# Pre-registered settings and claims. Committed before any model is trained or any test word is scored.
+project:
+  course: Fundamentals of Machine Learning, UT Dallas, Fall 2025 (Hands-on Project, 10% of the grade)
+  submitted: 2025-12-01
+  status: rebuilt after submission
+  submitted_notebook: >
+    The Keras example "Handwriting recognition" by A. K. Nain and Sayak Paul, run with epochs = 10 and saved without
+    outputs. The decks say the model trained for 50+ epochs; the notebook says 10.
+
+data:
+  url: https://github.com/sayakpaul/Handwriting-Recognizer-in-Keras/releases/download/v1.0.0/IAM_Words.zip
+  words_file: data/words.txt
+  image_dir: data/words
+  cache: data/words_32x128.npz
+  keep_status: ok            # drop words whose segmentation IAM marks "err", as the example does
+  height: 32
+  width: 128
+
+splits:
+  random:                    # the example's split: shuffle the "ok" lines with numpy seed 42, then 90 / 5 / 5
+    seed: 42
+    train: 0.90
+    validation: 0.05
+  by_form:                   # new: no handwritten page appears in two splits
+    seed: 42
+    train: 0.90
+    validation: 0.05
+
+model:                       # the example's CRNN
+  conv_filters: [32, 64]
+  dense_units: 64
+  dense_dropout: 0.2
+  lstm_units: [128, 64]
+  lstm_dropout: 0.25
+
+training:
+  batch_size: 64
+  optimizer: adam
+  learning_rate: 0.001
+  epochs: 50                 # what the example's comment says good results need
+  submitted_epochs: 10       # what the submitted notebook ran
+  select: lowest validation CER over the 50 epochs
+  seed: 42
+  threads: 8
+
+decoding:
+  greedy: best class at each step, merge repeats, drop blanks (the example's decoder)
+  lexicon: replace the greedy word by the closest training-set word by edit distance (ties broken by frequency)
+
+baselines:
+  most_frequent_word: predict the most common training word for every test image
+
+claims:                      # all blind: written before any training run
+  c1: {text: "The 50-epoch model (best validation CER) has a lower test CER than the 10-epoch model I submitted", blind: true}
+  c2: {text: "The best model's test CER on the random split is at or below 0.15", blind: true}
+  c3: {text: "Lexicon decoding raises test word accuracy by at least 2 points over greedy decoding", blind: true}
+  c4: {text: "Test CER is higher on the by-form split than on the random split", blind: true}
+  c5: {text: "Both CRNN models beat the most-frequent-word baseline on test word accuracy by more than 30 points", blind: true}

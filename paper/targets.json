@@ -1,0 +1,5 @@
+{
+ "_source": "Numbers from the submitted work and the Keras example it ran. The example reports no test metric.",
+ "submitted": {"epochs": 10, "split": [0.9, 0.05, 0.05], "image_size": [128, 32], "batch_size": 64, "padding_token": 99},
+ "keras_example": {"title": "Handwriting recognition", "authors": "A. K. Nain and Sayak Paul", "created": "2021-08-16", "url": "https://keras.io/examples/vision/handwriting_recognition/"}
+}
