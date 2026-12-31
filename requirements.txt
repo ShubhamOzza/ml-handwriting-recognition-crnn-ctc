@@ -1,0 +1,9 @@
+numpy==2.4.2
+torch==2.16.0
+pillow==13.0.0
+numba==0.65.1
+matplotlib==3.10.8
+PyYAML==6.0.5
+nbformat==5.11.1
+jupyter
+pytest

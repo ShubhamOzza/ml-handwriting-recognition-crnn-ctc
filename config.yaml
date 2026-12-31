@@ -56,3 +56,8 @@ claims:                      # all blind: written before any training run
   c3: {text: "Lexicon decoding raises test word accuracy by at least 2 points over greedy decoding", blind: true}
   c4: {text: "Test CER is higher on the by-form split than on the random split", blind: true}
   c5: {text: "Both CRNN models beat the most-frequent-word baseline on test word accuracy by more than 30 points", blind: true}
+
+added_after_results:           # not pre-registered: added once the c4 gap turned out to be tiny
+  bootstrap:
+    draws: 2000                # resample test words within each split to put an interval on the by-form minus random CER
+    seed: 42
